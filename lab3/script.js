@@ -166,20 +166,32 @@ declineBtn.onclick = () => {
 let chart;
 
 function renderChart(type){
+
     let ctx = document.getElementById("chart");
 
-    if(chart) chart.destroy();
+    let labels = cart.map(i => i.name);
+    let data = cart.map(i => i.qty);
 
-    chart = new Chart(ctx,{
-        type:type,
-        data:{
-            labels:cart.map(i=>i.name),
-            datasets:[{data:cart.map(i=>i.qty)}]
+    if(chart){
+        chart.destroy();
+    }
+
+    chart = new Chart(ctx, {
+        type: type,
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Авто в кошику",
+                data: data,
+                backgroundColor: [
+                    'red','blue','yellow','green','purple','orange'
+                ]
+            }]
         }
     });
 }
 
-document.getElementById("chartType").onchange = e=>{
+document.getElementById("chartType").onchange = e => {
     renderChart(e.target.value);
 };
 
@@ -193,21 +205,6 @@ function changeQty(index, delta){
     updateCart();
 }
 
-function renderChart(type){
-    let ctx = document.getElementById("chart");
-
-    if(chart) chart.destroy();
-
-    chart = new Chart(ctx,{
-        type:type,
-        data:{
-            labels:cart.map(i=>i.name),
-            datasets:[{
-                data:cart.map(i=>i.qty)
-            }]
-        }
-    });
-}
 
 function removeItem(index){
     cart.splice(index, 1);
