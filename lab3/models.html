@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>Audi</title>
+  <link rel="stylesheet" href="style_models.css">
+</head>
+<body>
+
+<nav>
+  <ul class="menu">
+    <li><a href="#">Home</a></li>
+    <li class="dropdown">
+      <a href="#">More ▼</a>
+      <ul class="submenu">
+        <li><a href="#">Link1</a></li>
+        <li><a href="#">Link2</a></li>
+        <li><a href="#">Link3</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+
+<section class="search-box">
+  <input type="text" id="search" placeholder="Search...">
+
+  <select id="filter-fuel">
+    <option value="all">Всі</option>
+    <option value="petrol">Бензин</option>
+    <option value="diesel">Дизель</option>
+    <option value="hybrid">Гібрид</option>
+    <option value="electro">Електро</option>
+  </select>
+
+  <select id="sorting">
+    <option value="default">Всі</option>
+    <option value="asc">Ціна ↑</option>
+    <option value="desc">Ціна ↓</option>
+    <option value="name">По назві</option>
+  </select>
+
+  <input type="number" id="min-price" placeholder="Min price">
+  <input type="number" id="max-price" placeholder="Max price">
+</section>
+
+<div id="cars"></div>
+<button id="load-more">Більше авто</button>
+
+<div id="cartBox" class="cart-box"></div>
+
+<button id="scrollTop">↑</button>
+
+<div id="subscribe" class="popup">
+  <p>Підписатись на новини?</p>
+  <button id="accept">Так</button>
+  <button id="decline">Ні</button>
+</div>
+
+<div class="news-container">
+  <div id="newsList" class="news-sidebar"></div>
+  <div id="newsContent" class="news-content">
+    <h3>Оберіть новину</h3>
+  </div>
+</div>
+
+<button id="loadNews">Більше новин</button>
+
+<canvas id="chart"></canvas>
+
+<select id="chartType">
+  <option value="bar">Bar</option>
+  <option value="pie">Pie</option>
+  <option value="line">Line</option>
+</select>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
